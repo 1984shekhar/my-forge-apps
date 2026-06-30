@@ -1,0 +1,17 @@
+{
+  "name": "fcf-bulk-edit-invoke-repro",
+  "version": "1.0.0",
+  "description": "Repro app for FCF invoke() failure in issue-bulk-edit due to /forge/context/token schema rejecting 'issues'/'projects' fields",
+  "main": "src/resolvers/index.ts",
+  "scripts": {
+    "build": "forge deploy --non-interactive -e development",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/resolver": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

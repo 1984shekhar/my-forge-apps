@@ -1,0 +1,37 @@
+modules:
+  jira:customField:
+    - key: bulk-edit-repro-field
+      name: FCF Bulk Edit Invoke Repro
+      description: >
+        Repro app: invoke() fails in issue-bulk-edit because
+        /forge/context/token rejects the "issues"/"projects" properties that the
+        platform itself injects into the extension context.
+      type: object
+      formatter:
+        expression: value.label
+      edit:
+        resource: edit-resource
+        experience:
+          - "issue-view"
+          - "issue-create"
+          - "issue-transition"
+          - "issue-bulk-edit"
+      resolver:
+        function: main-resolver
+
+  function:
+    - key: main-resolver
+      handler: index.handler
+
+resources:
+  - key: edit-resource
+    path: static/edit/build
+
+app:
+  id: ari:cloud:ecosystem::app/e1e58953-e3a6-47c6-b614-bb641a3d5731
+  runtime:
+    name: nodejs22.x
+
+permissions:
+  scopes:
+    - read:jira-work
