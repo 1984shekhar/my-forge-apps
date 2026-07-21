@@ -1,0 +1,25 @@
+modules:
+  jiraServiceManagement:portalRequestCreatePropertyPanel:
+    - key: jsm-portalrequest-createproperty-panel-hello-world-portal-request-create-property-panel
+      resource: main
+      render: native
+      title: jsm-portalRequest-createProperty-panel
+  jiraServiceManagement:portalRequestDetail:
+    - key: jsm-portalrequest-detail-panel
+      resource: detail
+      render: native
+      title: Project Name (saved property)
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: detail
+    path: src/frontend/detail.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/b47a6109-6e06-4c31-87ae-3aa5c0dbdad6
